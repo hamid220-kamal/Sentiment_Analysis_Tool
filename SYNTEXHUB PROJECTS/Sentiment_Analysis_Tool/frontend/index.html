@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Sentiment Analysis - Neural Core v3.0</title>
+
+    <!-- Fonts: Rajdhani (Headers) + Exo 2 (Body) for distinctive sci-fi tactical look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Unified Styles -->
+    <link rel="stylesheet" href="css/style.css?v=6.2">
+
+    <!-- Three.js Import Map - USING JSDELIVR FOR STABILITY -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <!-- 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-card">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NEURAL CORE v3.0</span>
+            </div>
+            <div class="nav-links">
+                <a href="#analyze" class="nav-link active" data-section="analyze">Analyze</a>
+                <a href="#batch" class="nav-link" data-section="batch">Batch</a>
+                <a href="#dashboard" class="nav-link" data-section="dashboard">Data</a>
+                <a href="#history" class="nav-link" data-section="history">Logs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Hero Section -->
+            <section class="hero fade-in">
+                <h1 class="hero-title">SENTIMENT INTELLIGENCE SYSTEM</h1>
+                <p class="hero-subtitle">Neural Analysis | Emotion Detection | Entity Resolution</p>
+                <div class="stats-row">
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="statsTotal">0</div>
+                        <div class="stat-label">SCANS COMPLETE</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-value" id="statsAvgConf">0%</div>
+                        <div class="stat-label">CONFIDENCE AVG</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analyze Section -->
+            <section id="analyze" class="section active">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-microchip"></i> INPUT VECTOR</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <textarea id="textInput" class="text-input" placeholder="Waiting for data stream..."
+                                maxlength="5000"></textarea>
+                            <div class="input-footer">
+                                <button id="analyzeBtn" class="btn btn-primary btn-large">
+                                    INITIALIZE SCAN
+                                </button>
+                                <button id="micBtn" class="btn btn-secondary btn-icon" title="Voice Command"
+                                    style="margin-left: 10px;">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button id="simBtn" class="btn btn-secondary btn-icon" title="War Room Simulation"
+                                    style="margin-left: 5px;">
+                                    <i class="fas fa-satellite-dish"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Result Card -->
+                        <div id="resultCard" class="result-card glass-card hidden">
+                            <div class="result-header">
+                                <div class="sentiment-badge" id="sentimentBadge">Wait...</div>
+                                <div class="confidence-score" id="confidenceScore">0%</div>
+                            </div>
+
+                            <!-- Reasoning Box -->
+                            <div class="reasoning-box glass-card"
+                                style="margin-bottom: 20px; padding: 15px; border-left: 3px solid var(--holo-primary); background: rgba(0, 243, 255, 0.05);">
+                                <h4
+                                    style="margin:0 0 5px 0; color:var(--holo-primary); font-size: 0.8rem; letter-spacing: 1px;">
+                                    AI REASONING</h4>
+                                <p id="reasoningText"
+                                    style="margin: 0; font-family: 'JetBrains Mono'; font-size: 0.9em; line-height: 1.4;">
+                                </p>
+                            </div>
+
+                            <!-- New Emotions Grid -->
+                            <div class="metric-group">
+                                <h3><i class="fas fa-heartbeat"></i> EMOTIONAL SPECTRUM</h3>
+                                <div class="emotions-grid" id="emotionsGrid">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- New Entities List -->
+                            <div class="metric-group" style="margin-top: 20px;">
+                                <h3><i class="fas fa-users"></i> DETECTED ENTITIES</h3>
+                                <div class="keywords" id="entitiesList"></div>
+                            </div>
+
+                            <div class="result-metrics">
+                                <div class="metric">
+                                    <label>Confident</label>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="confidenceBar"></div>
+                                    </div>
+                                </div>
+                                <div class="metric">
+                                    <label>Intensity</label>
+                                    <div class="intensity-gauge">
+                                        <div class="gauge-fill" id="intensityGauge"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Section -->
+            <section id="batch" class="section">
+                <div class="card glass-card">
+                    <h2>BATCH PROCESSOR</h2>
+                    <div class="upload-zone" id="uploadZone">
+                        <h3>DROP CSV DATASET</h3>
+                        <input type="file" id="fileInput" accept=".csv" hidden>
+                    </div>
+                    <div id="batchResults" class="hidden">
+                        <div class="batch-summary">
+                            <div class="summary-card">
+                                <div>TOTAL</div>
+                                <div id="batchTotal">0</div>
+                            </div>
+                            <div class="summary-card">
+                                <div>POS</div>
+                                <div id="batchPositive">0</div>
+                            </div>
+                            <div class="summary-card">
+                                <div>NEG</div>
+                                <div id="batchNegative">0</div>
+                            </div>
+                        </div>
+                        <canvas id="batchChart"></canvas>
+                        <button id="downloadBtn" class="btn btn-primary">EXPORT</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboard" class="section">
+                <div class="dashboard-grid">
+                    <div class="card glass-card">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="card glass-card">
+                        <canvas id="confidenceChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="history" class="section">
+                <div class="card glass-card">
+                    <h2>SYSTEM LOGS</h2>
+                    <button id="clearHistoryBtn" class="btn btn-primary">PURGE</button>
+                    <table class="history-table" id="historyTable">
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>PROCESSING DATA STREAM...</p>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js?v=6.1"></script>
+    <script src="js/charts.js?v=6.1"></script>
+    <script src="js/utils.js?v=6.1"></script>
+    <!-- Main Application -->
+    <script type="module" src="js/app.js?v=6.1"></script>
+    <script src="js/voice.js?v=6.1"></script>
+    <script src="js/simulation.js?v=6.1"></script>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+/* Holographic UI Theme */
+
+:root {
+    --holo-primary: #00f3ff;
+    --holo-secondary: #bc13fe;
+    --holo-bg: rgba(0, 10, 20, 0.85);
+    --holo-glass: rgba(0, 243, 255, 0.05);
+    --holo-border: 1px solid rgba(0, 243, 255, 0.3);
+    --neon-glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+body {
+    background-color: #000 !important;
+    overflow-x: hidden;
+}
+
+/* 3D Container */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #0a0a2a 0%, #000000 100%);
+}
+
+/* Glass Panels */
+.glass-card {
+    background: var(--holo-glass) !important;
+    border: var(--holo-border) !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(0, 243, 255, 0.05) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 4px !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scanner Line Effect */
+.glass-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to bottom,
+            transparent 49%,
+            rgba(0, 243, 255, 0.1) 50%,
+            transparent 51%);
+    transform: rotate(45deg);
+    animation: scan 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateY(100%) rotate(45deg);
+    }
+}
+
+/* Corner Accents */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(90deg, var(--holo-primary) 2px, transparent 2px) top left / 20px 20px no-repeat,
+        linear-gradient(0deg, var(--holo-primary) 2px, transparent 2px) top left / 20px 20px no-repeat,
+        linear-gradient(-90deg, var(--holo-primary) 2px, transparent 2px) top right / 20px 20px no-repeat,
+        linear-gradient(0deg, var(--holo-primary) 2px, transparent 2px) top right / 20px 20px no-repeat,
+        linear-gradient(90deg, var(--holo-primary) 2px, transparent 2px) bottom left / 20px 20px no-repeat,
+        linear-gradient(180deg, var(--holo-primary) 2px, transparent 2px) bottom left / 20px 20px no-repeat,
+        linear-gradient(-90deg, var(--holo-primary) 2px, transparent 2px) bottom right / 20px 20px no-repeat,
+        linear-gradient(180deg, var(--holo-primary) 2px, transparent 2px) bottom right / 20px 20px no-repeat;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'JetBrains Mono', monospace !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px var(--holo-primary);
+}
+
+.hero-title {
+    background: linear-gradient(90deg, #fff, var(--holo-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Inputs */
+.text-input {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border: 1px solid var(--holo-primary) !important;
+    color: var(--holo-primary) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+}
+
+.text-input:focus {
+    box-shadow: var(--neon-glow) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: rgba(0, 243, 255, 0.1) !important;
+    border: 1px solid var(--holo-primary) !important;
+    color: var(--holo-primary) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--holo-primary) !important;
+    color: #000 !important;
+    box-shadow: var(--neon-glow);
+}
+
+/* Emotions Grid */
+.emotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.emotion-item {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.emotion-label {
+    font-size: 0.7rem;
+    color: #aaa;
+    display: block;
+}
+
+.emotion-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(0, 10, 20, 0.9) !important;
+    border-bottom: 1px solid var(--holo-primary) !important;
+}
+
+.nav-link.active {
+    background: rgba(0, 243, 255, 0.2) !important;
+    color: var(--holo-primary) !important;
+    border: 1px solid var(--holo-primary);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
